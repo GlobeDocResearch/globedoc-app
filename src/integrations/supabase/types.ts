@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -48,6 +49,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           drug_name: string
@@ -76,6 +78,7 @@ export type Database = {
           table_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -105,6 +108,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -141,6 +145,7 @@ export type Database = {
           vaccine_name: string
           year_received: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -170,6 +175,7 @@ export type Database = {
           terms_accepted_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           health_data_accepted_at?: string | null
@@ -201,6 +207,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           agent: string
           carry_epipen?: boolean
@@ -240,6 +247,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           carry_epipen?: boolean
           created_at?: string
@@ -275,6 +283,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -304,6 +313,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -336,6 +346,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -364,6 +375,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -393,6 +405,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allergen: string
           carry_epipen?: boolean
@@ -432,6 +445,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           carry_epipen?: boolean
           created_at?: string
@@ -468,6 +482,7 @@ export type Database = {
           user_id: string
           which_relative: string | null
         }
+        ComputedFields: never
         Insert: {
           condition_name: string
           created_at?: string
@@ -502,6 +517,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dna_file_name?: string | null
@@ -544,6 +560,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           age_at_death?: number | null
           cause_of_death?: string | null
@@ -582,6 +599,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           has_siblings?: boolean | null
@@ -610,6 +628,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -644,6 +663,7 @@ export type Database = {
           user_id: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -721,6 +741,7 @@ export type Database = {
           uses_cpap: boolean | null
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           alcohol_drinks_per_week?: number | null
           alcohol_frequency?: string | null
@@ -814,6 +835,7 @@ export type Database = {
           user_id: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           condition_name: string
           created_at?: string
@@ -844,6 +866,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -873,6 +896,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assisted_reproduction?: boolean | null
           complications?: string | null
@@ -910,6 +934,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dose?: string | null
@@ -934,7 +959,7 @@ export type Database = {
       }
       other_vaccines: {
         Row: {
-          booster_dates: Json
+          booster_dates: NonNullable<Json>
           created_at: string
           date_received: string | null
           id: string
@@ -942,8 +967,9 @@ export type Database = {
           user_id: string
           vaccine_name: string
         }
+        ComputedFields: never
         Insert: {
-          booster_dates?: Json
+          booster_dates?: NonNullable<Json>
           created_at?: string
           date_received?: string | null
           id?: string
@@ -952,7 +978,7 @@ export type Database = {
           vaccine_name: string
         }
         Update: {
-          booster_dates?: Json
+          booster_dates?: NonNullable<Json>
           created_at?: string
           date_received?: string | null
           id?: string
@@ -975,6 +1001,7 @@ export type Database = {
           user_id: string
           validity_minutes: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1008,6 +1035,7 @@ export type Database = {
           ip_hash: string
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1036,6 +1064,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           atc_code?: string | null
           brand_name?: string | null
@@ -1084,6 +1113,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_level?: string
           created_at?: string
@@ -1147,6 +1177,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           avatar_url?: string | null
@@ -1202,6 +1233,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -1253,6 +1285,7 @@ export type Database = {
           user_id: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           author_role?: string | null
@@ -1315,6 +1348,7 @@ export type Database = {
           user_id: string
           years: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -1350,6 +1384,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dose?: string | null
@@ -1380,6 +1415,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1398,7 +1434,7 @@ export type Database = {
       }
       travel_vaccines: {
         Row: {
-          booster_dates: Json
+          booster_dates: NonNullable<Json>
           created_at: string
           date_received: string | null
           destination: string
@@ -1407,8 +1443,9 @@ export type Database = {
           user_id: string
           vaccine_name: string
         }
+        ComputedFields: never
         Insert: {
-          booster_dates?: Json
+          booster_dates?: NonNullable<Json>
           created_at?: string
           date_received?: string | null
           destination: string
@@ -1418,7 +1455,7 @@ export type Database = {
           vaccine_name: string
         }
         Update: {
-          booster_dates?: Json
+          booster_dates?: NonNullable<Json>
           created_at?: string
           date_received?: string | null
           destination?: string
@@ -1438,6 +1475,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contraindication_notes?: string | null
           created_at?: string
@@ -1465,7 +1503,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
