@@ -44,3 +44,7 @@
 # App installation guidance
 - [x] Show the native GlobeDoc install action when supported, iOS share steps, and a desktop QR-code fallback.
 - [x] Confirm the existing GlobeDoc manifest identity, icons and theme colour; verify the entry-page presentation and tests.
+
+# Sign-in role chooser trefoil
+- [x] Add navy Clinic login hexagon with coming-soon note and contact link.
+- [x] Arrange Patient, Professional and Clinic hexagons as an interlocking honeycomb cluster; stethoscope icon; stacked on mobile.

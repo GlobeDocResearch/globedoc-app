@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { BriefcaseMedical, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
+import { BriefcaseMedical, Eye, EyeOff, Lock, Mail, Stethoscope, User } from "lucide-react";
 import { z } from "zod";
 
 import { LanguageGlobeButton } from "@/components/LanguagePicker";
@@ -13,6 +13,35 @@ import headerLogo from "@/assets/globedoc-globe.svg";
 import { InstallAppSection } from "@/components/InstallAppSection";
 
 const HUB_HEX_CLIP = "polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%)";
+
+function HexagonShell({
+  backgroundClass,
+  inkClass = "text-role-ink",
+  subtitleClass = "text-role-subtitle",
+  subtitleSize = "text-[10px] sm:text-[11px]",
+  icon,
+  title,
+  subtitle,
+}: {
+  backgroundClass: string;
+  inkClass?: string;
+  subtitleClass?: string;
+  subtitleSize?: string;
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <div
+      style={{ clipPath: HUB_HEX_CLIP, WebkitClipPath: HUB_HEX_CLIP }}
+      className={`flex aspect-[0.866] w-36 flex-col items-center justify-center px-1 text-center drop-shadow-[var(--shadow-role)] transition-transform duration-200 motion-safe:hover:scale-105 sm:w-44 ${backgroundClass}`}
+    >
+      <span className={`mb-1 flex h-7 w-7 items-center justify-center [&_svg]:h-7 [&_svg]:w-7 sm:h-9 sm:w-9 sm:[&_svg]:h-9 sm:[&_svg]:w-9 ${inkClass}`}>{icon}</span>
+      <span className={`h-5 whitespace-nowrap text-sm font-semibold leading-5 sm:text-base ${inkClass}`}>{title}</span>
+      <span className={`mt-1 h-4 whitespace-nowrap leading-4 ${subtitleSize} ${subtitleClass}`}>{subtitle}</span>
+    </div>
+  );
+}
 
 function RoleHexagon({
   to,
@@ -29,15 +58,36 @@ function RoleHexagon({
 }) {
   return (
     <Link to={to} className="block">
-      <div
-        style={{ clipPath: HUB_HEX_CLIP, WebkitClipPath: HUB_HEX_CLIP }}
-        className={`flex aspect-[0.866] w-36 flex-col items-center justify-center px-1 text-center drop-shadow-[var(--shadow-role)] transition-transform duration-200 motion-safe:hover:scale-105 sm:w-44 ${backgroundClass}`}
-      >
-        <span className="mb-1 flex h-7 w-7 items-center justify-center text-role-ink [&_svg]:h-7 [&_svg]:w-7 sm:h-9 sm:w-9 sm:[&_svg]:h-9 sm:[&_svg]:w-9">{icon}</span>
-        <span className="h-5 whitespace-nowrap text-sm font-semibold leading-5 text-role-ink sm:text-base">{title}</span>
-        <span className="mt-1 h-4 whitespace-nowrap text-[10px] leading-4 text-role-subtitle sm:text-[11px]">{subtitle}</span>
-      </div>
+      <HexagonShell backgroundClass={backgroundClass} icon={icon} title={title} subtitle={subtitle} />
     </Link>
+  );
+}
+
+function ClinicHexagon({
+  expanded,
+  onToggle,
+}: {
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={expanded}
+      aria-controls="clinic-soon-note"
+      className="block cursor-pointer sm:-mt-[50.8px]"
+    >
+      <HexagonShell
+        backgroundClass="bg-hub-navy"
+        inkClass="text-hub-on-navy"
+        subtitleClass="text-hub-on-navy"
+        subtitleSize="text-[9px] sm:text-[11px]"
+        icon={<Stethoscope strokeWidth={1.5} />}
+        title="Clinic login"
+        subtitle="Clinics & hospitals – coming soon"
+      />
+    </button>
   );
 }
 
@@ -59,6 +109,7 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
   const [resetSent, setResetSent] = useState(false);
   const [resetSubmitting, setResetSubmitting] = useState(false);
   const [wrongArea, setWrongArea] = useState(false);
+  const [clinicNote, setClinicNote] = useState(false);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,22 +178,46 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
         </div>}
 
         {audience === "chooser" && (
-          <div className="mt-10 flex justify-center gap-[6px]">
-            <RoleHexagon
-              to="/patient"
-              backgroundClass="bg-role-patient"
-              icon={<User strokeWidth={1.5} />}
-              title="Patient login"
-              subtitle="Co-own your health record"
-            />
-            <RoleHexagon
-              to="/pro"
-              backgroundClass="bg-role-professional"
-              icon={<BriefcaseMedical strokeWidth={1.5} />}
-              title="Professional login"
-              subtitle="Access with patient consent"
-            />
-          </div>
+          <>
+            <div className="mt-10 flex flex-col items-center gap-[6px] sm:gap-0">
+              <div className="flex flex-col items-center gap-[6px] sm:flex-row sm:gap-0">
+                <RoleHexagon
+                  to="/patient"
+                  backgroundClass="bg-role-patient"
+                  icon={<User strokeWidth={1.5} />}
+                  title="Patient login"
+                  subtitle="Co-own your health record"
+                />
+                <RoleHexagon
+                  to="/pro"
+                  backgroundClass="bg-role-professional"
+                  icon={<BriefcaseMedical strokeWidth={1.5} />}
+                  title="Professional login"
+                  subtitle="Access with patient consent"
+                />
+              </div>
+              <ClinicHexagon
+                expanded={clinicNote}
+                onToggle={() => setClinicNote((s) => !s)}
+              />
+            </div>
+            {clinicNote && (
+              <p
+                id="clinic-soon-note"
+                role="status"
+                className="mt-6 max-w-md text-center text-sm text-hub-body"
+              >
+                Coming soon – contact us to join{" "}
+                <a
+                  href="https://globedoc.com/contact"
+                  data-no-translate
+                  className="font-semibold text-hub-navy underline underline-offset-2 hover:opacity-90"
+                >
+                  globedoc.com/contact
+                </a>
+              </p>
+            )}
+          </>
         )}
 
         {audience === "patient" && mode === "login" && (
