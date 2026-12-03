@@ -205,7 +205,7 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
                 <input
                   id="email"
                   type="email"
-                  autoComplete="email"
+                  autoComplete="username email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-transparent pl-11 pr-3 py-3 text-foreground outline-none placeholder:text-muted-foreground/60"

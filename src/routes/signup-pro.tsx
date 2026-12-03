@@ -14,6 +14,10 @@ export const Route = createFileRoute("/signup-pro")({
         name: "description",
         content: "Create a GlobeDoc Healthcare Professional account.",
       },
+      { property: "og:title", content: "Create Professional Account — GlobeDoc" },
+      { property: "og:description", content: "Create a GlobeDoc Healthcare Professional account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProSignupPage,
@@ -107,7 +111,7 @@ function ProSignupPage() {
               id="email"
               label="Professional email"
               type="email"
-              autoComplete="email"
+              autoComplete="username email"
               value={email}
               onChange={setEmail}
             />

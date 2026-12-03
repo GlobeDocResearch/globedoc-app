@@ -15,6 +15,10 @@ export const Route = createFileRoute("/signup")({
     meta: [
       { title: "Create account — GlobeDoc" },
       { name: "description", content: "Create your GlobeDoc Health Passport account." },
+      { property: "og:title", content: "Create account — GlobeDoc" },
+      { property: "og:description", content: "Create your GlobeDoc Health Passport account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SignupPage,
@@ -217,7 +221,7 @@ function DetailsStep({
           <input
             id="email"
             type="email"
-            autoComplete="email"
+            autoComplete="username email"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -239,6 +243,7 @@ function DetailsStep({
           <input
             id="password"
             type={showPw ? "text" : "password"}
+            autoComplete="new-password"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
@@ -265,6 +270,7 @@ function DetailsStep({
           <input
             id="confirmPassword"
             type={showPw2 ? "text" : "password"}
+            autoComplete="new-password"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}

@@ -66,3 +66,7 @@
 
 # Clinic header
 - [x] Use GlobeDoc Clinic on every clinic page and remove the CLINIC badge without changing other headers; verify dashboard and mobile entry headers.
+
+# Credential autofill and persistent sessions
+- [x] Set credential autocomplete on patient, professional, and clinic sign-in and registration forms, including pairing and clinic invitation forms.
+- [x] Browser-check credential attributes and existing persistent sessions after reload and browser restart; registration tests pass.

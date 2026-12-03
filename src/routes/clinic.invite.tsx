@@ -149,6 +149,7 @@ function ClinicInvitePage() {
                 <input
                   id="invite-email"
                   type="email"
+                  autoComplete="username email"
                   readOnly
                   value={lookup.email}
                   className={`${inputClass} bg-hub-bg text-muted-foreground`}

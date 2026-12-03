@@ -12,6 +12,10 @@ export const Route = createFileRoute("/signin-pro")({
     meta: [
       { title: "Professional Sign in — GlobeDoc" },
       { name: "description", content: "Sign in to your GlobeDoc Professional account." },
+      { property: "og:title", content: "Professional Sign in — GlobeDoc" },
+      { property: "og:description", content: "Sign in to your GlobeDoc Professional account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProSignInPage,
@@ -97,7 +101,7 @@ function ProSignInPage() {
                   <input
                     id="email"
                     type="email"
-                    autoComplete="email"
+                    autoComplete="username email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-transparent pl-11 pr-3 py-3 text-foreground outline-none placeholder:text-muted-foreground/60"

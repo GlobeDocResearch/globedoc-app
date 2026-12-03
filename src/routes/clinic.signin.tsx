@@ -96,7 +96,7 @@ function ClinicSigninPage() {
                 <input
                   id="clinic-signin-email"
                   type="email"
-                  autoComplete="email"
+                  autoComplete="username email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full bg-transparent py-3 pl-11 pr-3 text-foreground outline-none"

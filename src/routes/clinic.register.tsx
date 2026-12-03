@@ -167,7 +167,7 @@ function ClinicRegisterPage() {
               <label htmlFor="admin-email" className="mb-1.5 block text-sm font-semibold text-foreground">
                 Admin work email
               </label>
-              <input id="admin-email" type="email" required autoComplete="email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} className={inputClass} />
+              <input id="admin-email" type="email" required autoComplete="username email" value={adminEmail} onChange={(e) => setAdminEmail(e.target.value)} className={inputClass} />
             </div>
 
             <div>

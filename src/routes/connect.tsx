@@ -579,10 +579,10 @@ function UnauthedConnectFlow({ onPaired, onDuplicate, navigate }: { onPaired: (r
       )}
 
       <Field label={mode === "signup" ? "Professional email" : "Email"}>
-        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
+        <input type="email" autoComplete="username email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
       </Field>
       <Field label="Password">
-        <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
+        <input type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
       </Field>
 
       {mode === "signup" && (
