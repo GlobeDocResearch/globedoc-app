@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as ClinicRouteImport } from './routes/clinic'
 import { Route as ConfirmEmailProRouteImport } from './routes/confirm-email-pro'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as HomeRouteImport } from './routes/home'
@@ -28,15 +30,22 @@ import { Route as SigninProRouteImport } from './routes/signin-pro'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SignupProRouteImport } from './routes/signup-pro'
 import { Route as TravelRouteImport } from './routes/travel'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as VerifiedRouteImport } from './routes/verified'
 import { Route as VerifiedProRouteImport } from './routes/verified-pro'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ClinicIndexRouteImport } from './routes/clinic.index'
+import { Route as ClinicDashboardRouteImport } from './routes/clinic.dashboard'
+import { Route as ClinicInviteRouteImport } from './routes/clinic.invite'
+import { Route as ClinicSigninRouteImport } from './routes/clinic.signin'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as HealthPassIndexRouteImport } from './routes/health-pass.index'
 import { Route as HealthPassSectionRouteImport } from './routes/health-pass.$section'
 import { Route as ProIndexRouteImport } from './routes/pro.index'
 import { Route as ProPatientsRouteImport } from './routes/pro.patients'
 import { Route as ProProfileRouteImport } from './routes/pro.profile'
 import { Route as ProSettingsRouteImport } from './routes/pro.settings'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as ApiPublicConnectActiveRouteImport } from './routes/api/public/connect.active'
 import { Route as ApiPublicConnectEntryRouteImport } from './routes/api/public/connect.entry'
 import { Route as ApiPublicConnectExtendRouteImport } from './routes/api/public/connect.extend'
@@ -49,15 +58,27 @@ import { Route as ApiPublicConnectStatusRouteImport } from './routes/api/public/
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicRoute = ClinicRouteImport.update({
+  id: '/clinic',
+  path: '/clinic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConfirmEmailProRoute = ConfirmEmailProRouteImport.update({
@@ -145,6 +166,11 @@ const TravelRoute = TravelRouteImport.update({
   path: '/travel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifiedRoute = VerifiedRouteImport.update({
   id: '/verified',
   path: '/verified',
@@ -158,6 +184,31 @@ const VerifiedProRoute = VerifiedProRouteImport.update({
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicIndexRoute = ClinicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClinicRoute,
+} as any)
+const ClinicDashboardRoute = ClinicDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ClinicRoute,
+} as any)
+const ClinicInviteRoute = ClinicInviteRouteImport.update({
+  id: '/invite',
+  path: '/invite',
+  getParentRoute: () => ClinicRoute,
+} as any)
+const ClinicSigninRoute = ClinicSigninRouteImport.update({
+  id: '/signin',
+  path: '/signin',
+  getParentRoute: () => ClinicRoute,
+} as any)
+const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
+  id: '/email/unsubscribe',
+  path: '/email/unsubscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HealthPassIndexRoute = HealthPassIndexRouteImport.update({
@@ -189,6 +240,11 @@ const ProSettingsRoute = ProSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => ProRoute,
+} as any)
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicConnectActiveRoute = ApiPublicConnectActiveRouteImport.update({
   id: '/api/public/connect/active',
@@ -252,10 +308,24 @@ const LovableEmailQueueProcessRoute =
     path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/app': typeof AppRoute
+  '/clinic': typeof ClinicRouteWithChildren
   '/confirm-email-pro': typeof ConfirmEmailProRoute
   '/connect': typeof ConnectRoute
   '/home': typeof HomeRoute
@@ -273,15 +343,22 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/signup-pro': typeof SignupProRoute
   '/travel': typeof TravelRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/verified': typeof VerifiedRoute
   '/verified-pro': typeof VerifiedProRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/clinic/dashboard': typeof ClinicDashboardRoute
+  '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/signin': typeof ClinicSigninRoute
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
   '/pro/patients': typeof ProPatientsRoute
   '/pro/profile': typeof ProProfileRoute
   '/pro/settings': typeof ProSettingsRoute
+  '/clinic/': typeof ClinicIndexRoute
   '/health-pass/': typeof HealthPassIndexRoute
   '/pro/': typeof ProIndexRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/api/public/connect/active': typeof ApiPublicConnectActiveRoute
   '/api/public/connect/entry': typeof ApiPublicConnectEntryRoute
   '/api/public/connect/extend': typeof ApiPublicConnectExtendRoute
@@ -294,9 +371,12 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/app': typeof AppRoute
   '/confirm-email-pro': typeof ConfirmEmailProRoute
   '/connect': typeof ConnectRoute
@@ -314,15 +394,22 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/signup-pro': typeof SignupProRoute
   '/travel': typeof TravelRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/verified': typeof VerifiedRoute
   '/verified-pro': typeof VerifiedProRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/clinic/dashboard': typeof ClinicDashboardRoute
+  '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/signin': typeof ClinicSigninRoute
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
   '/pro/patients': typeof ProPatientsRoute
   '/pro/profile': typeof ProProfileRoute
   '/pro/settings': typeof ProSettingsRoute
+  '/clinic': typeof ClinicIndexRoute
   '/health-pass': typeof HealthPassIndexRoute
   '/pro': typeof ProIndexRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/api/public/connect/active': typeof ApiPublicConnectActiveRoute
   '/api/public/connect/entry': typeof ApiPublicConnectEntryRoute
   '/api/public/connect/extend': typeof ApiPublicConnectExtendRoute
@@ -335,11 +422,15 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/app': typeof AppRoute
+  '/clinic': typeof ClinicRouteWithChildren
   '/confirm-email-pro': typeof ConfirmEmailProRoute
   '/connect': typeof ConnectRoute
   '/home': typeof HomeRoute
@@ -357,15 +448,22 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/signup-pro': typeof SignupProRoute
   '/travel': typeof TravelRoute
+  '/unsubscribe': typeof UnsubscribeRoute
   '/verified': typeof VerifiedRoute
   '/verified-pro': typeof VerifiedProRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/clinic/dashboard': typeof ClinicDashboardRoute
+  '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/signin': typeof ClinicSigninRoute
+  '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
   '/pro/patients': typeof ProPatientsRoute
   '/pro/profile': typeof ProProfileRoute
   '/pro/settings': typeof ProSettingsRoute
+  '/clinic/': typeof ClinicIndexRoute
   '/health-pass/': typeof HealthPassIndexRoute
   '/pro/': typeof ProIndexRoute
+  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/api/public/connect/active': typeof ApiPublicConnectActiveRoute
   '/api/public/connect/entry': typeof ApiPublicConnectEntryRoute
   '/api/public/connect/extend': typeof ApiPublicConnectExtendRoute
@@ -378,12 +476,16 @@ export interface FileRoutesById {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/app'
+    | '/clinic'
     | '/confirm-email-pro'
     | '/connect'
     | '/home'
@@ -401,15 +503,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/signup-pro'
     | '/travel'
+    | '/unsubscribe'
     | '/verified'
     | '/verified-pro'
     | '/verify-email'
+    | '/clinic/dashboard'
+    | '/clinic/invite'
+    | '/clinic/signin'
+    | '/email/unsubscribe'
     | '/health-pass/$section'
     | '/pro/patients'
     | '/pro/profile'
     | '/pro/settings'
+    | '/clinic/'
     | '/health-pass/'
     | '/pro/'
+    | '/lovable/email/suppression'
     | '/api/public/connect/active'
     | '/api/public/connect/entry'
     | '/api/public/connect/extend'
@@ -422,9 +531,12 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/app'
     | '/confirm-email-pro'
     | '/connect'
@@ -442,15 +554,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/signup-pro'
     | '/travel'
+    | '/unsubscribe'
     | '/verified'
     | '/verified-pro'
     | '/verify-email'
+    | '/clinic/dashboard'
+    | '/clinic/invite'
+    | '/clinic/signin'
+    | '/email/unsubscribe'
     | '/health-pass/$section'
     | '/pro/patients'
     | '/pro/profile'
     | '/pro/settings'
+    | '/clinic'
     | '/health-pass'
     | '/pro'
+    | '/lovable/email/suppression'
     | '/api/public/connect/active'
     | '/api/public/connect/entry'
     | '/api/public/connect/extend'
@@ -463,10 +582,14 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/app'
+    | '/clinic'
     | '/confirm-email-pro'
     | '/connect'
     | '/home'
@@ -484,15 +607,22 @@ export interface FileRouteTypes {
     | '/signup'
     | '/signup-pro'
     | '/travel'
+    | '/unsubscribe'
     | '/verified'
     | '/verified-pro'
     | '/verify-email'
+    | '/clinic/dashboard'
+    | '/clinic/invite'
+    | '/clinic/signin'
+    | '/email/unsubscribe'
     | '/health-pass/$section'
     | '/pro/patients'
     | '/pro/profile'
     | '/pro/settings'
+    | '/clinic/'
     | '/health-pass/'
     | '/pro/'
+    | '/lovable/email/suppression'
     | '/api/public/connect/active'
     | '/api/public/connect/entry'
     | '/api/public/connect/extend'
@@ -505,11 +635,15 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
+    | '/lovable/email/transactional/preview'
+    | '/lovable/email/transactional/send'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   AppRoute: typeof AppRoute
+  ClinicRoute: typeof ClinicRouteWithChildren
   ConfirmEmailProRoute: typeof ConfirmEmailProRoute
   ConnectRoute: typeof ConnectRoute
   HomeRoute: typeof HomeRoute
@@ -527,11 +661,14 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SignupProRoute: typeof SignupProRoute
   TravelRoute: typeof TravelRoute
+  UnsubscribeRoute: typeof UnsubscribeRoute
   VerifiedRoute: typeof VerifiedRoute
   VerifiedProRoute: typeof VerifiedProRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   HealthPassSectionRoute: typeof HealthPassSectionRoute
   HealthPassIndexRoute: typeof HealthPassIndexRoute
+  LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
   ApiPublicConnectActiveRoute: typeof ApiPublicConnectActiveRoute
   ApiPublicConnectEntryRoute: typeof ApiPublicConnectEntryRoute
   ApiPublicConnectExtendRoute: typeof ApiPublicConnectExtendRoute
@@ -544,6 +681,8 @@ export interface RootRouteChildren {
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -555,11 +694,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app': {
       id: '/app'
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic': {
+      id: '/clinic'
+      path: '/clinic'
+      fullPath: '/clinic'
+      preLoaderRoute: typeof ClinicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/confirm-email-pro': {
@@ -681,6 +834,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verified': {
       id: '/verified'
       path: '/verified'
@@ -700,6 +860,41 @@ declare module '@tanstack/react-router' {
       path: '/verify-email'
       fullPath: '/verify-email'
       preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic/': {
+      id: '/clinic/'
+      path: '/'
+      fullPath: '/clinic/'
+      preLoaderRoute: typeof ClinicIndexRouteImport
+      parentRoute: typeof ClinicRoute
+    }
+    '/clinic/dashboard': {
+      id: '/clinic/dashboard'
+      path: '/dashboard'
+      fullPath: '/clinic/dashboard'
+      preLoaderRoute: typeof ClinicDashboardRouteImport
+      parentRoute: typeof ClinicRoute
+    }
+    '/clinic/invite': {
+      id: '/clinic/invite'
+      path: '/invite'
+      fullPath: '/clinic/invite'
+      preLoaderRoute: typeof ClinicInviteRouteImport
+      parentRoute: typeof ClinicRoute
+    }
+    '/clinic/signin': {
+      id: '/clinic/signin'
+      path: '/signin'
+      fullPath: '/clinic/signin'
+      preLoaderRoute: typeof ClinicSigninRouteImport
+      parentRoute: typeof ClinicRoute
+    }
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/health-pass/': {
@@ -743,6 +938,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/pro/settings'
       preLoaderRoute: typeof ProSettingsRouteImport
       parentRoute: typeof ProRoute
+    }
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/connect/active': {
       id: '/api/public/connect/active'
@@ -828,8 +1030,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface ClinicRouteChildren {
+  ClinicDashboardRoute: typeof ClinicDashboardRoute
+  ClinicInviteRoute: typeof ClinicInviteRoute
+  ClinicSigninRoute: typeof ClinicSigninRoute
+  ClinicIndexRoute: typeof ClinicIndexRoute
+}
+
+const ClinicRouteChildren: ClinicRouteChildren = {
+  ClinicDashboardRoute: ClinicDashboardRoute,
+  ClinicInviteRoute: ClinicInviteRoute,
+  ClinicSigninRoute: ClinicSigninRoute,
+  ClinicIndexRoute: ClinicIndexRoute,
+}
+
+const ClinicRouteWithChildren =
+  ClinicRoute._addFileChildren(ClinicRouteChildren)
 
 interface ProRouteChildren {
   ProPatientsRoute: typeof ProPatientsRoute
@@ -849,7 +1082,9 @@ const ProRouteWithChildren = ProRoute._addFileChildren(ProRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   AppRoute: AppRoute,
+  ClinicRoute: ClinicRouteWithChildren,
   ConfirmEmailProRoute: ConfirmEmailProRoute,
   ConnectRoute: ConnectRoute,
   HomeRoute: HomeRoute,
@@ -867,11 +1102,14 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SignupProRoute: SignupProRoute,
   TravelRoute: TravelRoute,
+  UnsubscribeRoute: UnsubscribeRoute,
   VerifiedRoute: VerifiedRoute,
   VerifiedProRoute: VerifiedProRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   HealthPassSectionRoute: HealthPassSectionRoute,
   HealthPassIndexRoute: HealthPassIndexRoute,
+  LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
   ApiPublicConnectActiveRoute: ApiPublicConnectActiveRoute,
   ApiPublicConnectEntryRoute: ApiPublicConnectEntryRoute,
   ApiPublicConnectExtendRoute: ApiPublicConnectExtendRoute,
@@ -884,6 +1122,8 @@ const rootRouteChildren: RootRouteChildren = {
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

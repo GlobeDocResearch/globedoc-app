@@ -63,21 +63,9 @@ function RoleHexagon({
   );
 }
 
-function ClinicHexagon({
-  expanded,
-  onToggle,
-}: {
-  expanded: boolean;
-  onToggle: () => void;
-}) {
+function ClinicHexagon() {
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-expanded={expanded}
-      aria-controls="clinic-soon-note"
-      className="block cursor-pointer sm:-mt-[45.8px]"
-    >
+    <Link to="/clinic" className="block sm:-mt-[45.8px]">
       <HexagonShell
         backgroundClass="bg-hub-navy"
         inkClass="text-hub-on-navy"
@@ -85,9 +73,9 @@ function ClinicHexagon({
         subtitleSize="text-[9px] sm:text-[11px]"
         icon={<Stethoscope strokeWidth={1.5} />}
         title="Clinic login"
-        subtitle="Clinics & hospitals – coming soon"
+        subtitle="Clinics & hospitals"
       />
-    </button>
+    </Link>
   );
 }
 
@@ -109,7 +97,6 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
   const [resetSent, setResetSent] = useState(false);
   const [resetSubmitting, setResetSubmitting] = useState(false);
   const [wrongArea, setWrongArea] = useState(false);
-  const [clinicNote, setClinicNote] = useState(false);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -196,27 +183,8 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
                   subtitle="Access with patient consent"
                 />
               </div>
-              <ClinicHexagon
-                expanded={clinicNote}
-                onToggle={() => setClinicNote((s) => !s)}
-              />
+              <ClinicHexagon />
             </div>
-            {clinicNote && (
-              <p
-                id="clinic-soon-note"
-                role="status"
-                className="mt-6 max-w-md text-center text-sm text-hub-body"
-              >
-                Coming soon – contact us to join{" "}
-                <a
-                  href="https://globedoc.com/contact"
-                  data-no-translate
-                  className="font-semibold text-hub-navy underline underline-offset-2 hover:opacity-90"
-                >
-                  globedoc.com/contact
-                </a>
-              </p>
-            )}
           </>
         )}
 

@@ -48,3 +48,9 @@
 # Sign-in role chooser trefoil
 - [x] Add navy Clinic login hexagon with coming-soon note and contact link.
 - [x] Arrange Patient, Professional and Clinic hexagons as an interlocking honeycomb cluster; stethoscope icon; stacked on mobile.
+
+# Clinic – step 1 (accounts only)
+- [x] Add clinics, clinic_members, and clinic_invitations schema with RLS, update guard, and super-admin helper.
+- [x] Configure app email template and /unsubscribe page for clinic staff invitations.
+- [x] Link Clinic login hexagon to /clinic registration, add /clinic/signin, /clinic/dashboard (with clinic switcher), /clinic/invite, and server-protected /admin.
+- [x] Verify build, unit tests, database linter, and public/redirect flows in the browser.

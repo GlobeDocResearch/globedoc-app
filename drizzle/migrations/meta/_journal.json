@@ -15,6 +15,20 @@
       "when": 1793028364222,
       "tag": "0001_pairing_rate_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796301538487,
+      "tag": "0002_create_clinic_accounts_step_1",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796301959953,
+      "tag": "0003_harden_clinic_helper_functions",
+      "breakpoints": true
     }
   ]
 }
