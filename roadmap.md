@@ -40,3 +40,7 @@
 - [x] Verify navigation, password reset, language selection and desktop/mobile presentation.
 - [x] Always show both installation instructions with the visitor's device first; remove the other-devices toggle.
 - [x] Pairing: access level set by the server, not chosen by the caller (security fix)
+
+# App installation guidance
+- [x] Show the native GlobeDoc install action when supported, iOS share steps, and a desktop QR-code fallback.
+- [x] Confirm the existing GlobeDoc manifest identity, icons and theme colour; verify the entry-page presentation and tests.

@@ -9,3 +9,14 @@ export function getInstallDevice(userAgent: string, platform: string, touchPoint
 export function isInstalledApp(standaloneDisplay: boolean, iosStandalone: boolean): boolean {
   return standaloneDisplay || iosStandalone;
 }
+
+export type InstallPresentationMode = "native-prompt" | "desktop-qr" | "device-instructions";
+
+export function getInstallPresentationMode(
+  device: InstallDevice,
+  installPromptAvailable: boolean,
+): InstallPresentationMode {
+  if (device !== "ios" && installPromptAvailable) return "native-prompt";
+  if (device === "desktop") return "desktop-qr";
+  return "device-instructions";
+}

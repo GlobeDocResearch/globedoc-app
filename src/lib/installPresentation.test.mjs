@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { getInstallDevice, isInstalledApp } from "./installPresentation.ts";
+import { getInstallDevice, getInstallPresentationMode, isInstalledApp } from "./installPresentation.ts";
 
 describe("entry installation presentation", () => {
   test("iPhone and iPad receive Safari home screen instructions", () => {
@@ -16,5 +16,17 @@ describe("entry installation presentation", () => {
     expect(isInstalledApp(true, false)).toBe(true);
     expect(isInstalledApp(false, true)).toBe(true);
     expect(isInstalledApp(false, false)).toBe(false);
+  });
+  test("supported Android and desktop browsers receive the native install action", () => {
+    expect(getInstallPresentationMode("android", true)).toBe("native-prompt");
+    expect(getInstallPresentationMode("desktop", true)).toBe("native-prompt");
+  });
+  test("iOS always receives home-screen steps instead of an install action", () => {
+    expect(getInstallPresentationMode("ios", false)).toBe("device-instructions");
+    expect(getInstallPresentationMode("ios", true)).toBe("device-instructions");
+  });
+  test("only unsupported desktop browsers receive the QR-code fallback", () => {
+    expect(getInstallPresentationMode("desktop", false)).toBe("desktop-qr");
+    expect(getInstallPresentationMode("android", false)).toBe("device-instructions");
   });
 });
