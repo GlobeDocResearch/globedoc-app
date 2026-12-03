@@ -29,6 +29,13 @@
       "when": 1796301959953,
       "tag": "0003_harden_clinic_helper_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796302543662,
+      "tag": "0004_atomic_clinic_registration",
+      "breakpoints": true
     }
   ]
 }

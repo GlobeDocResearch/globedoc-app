@@ -1641,6 +1641,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_clinic_registration: {
+        Args: { _email: string; _registration: Json; _user_id: string }
+        Returns: string
+      }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -1693,6 +1697,7 @@ export type Database = {
           read_ct: number
         }[]
       }
+      register_my_clinic: { Args: { _registration: Json }; Returns: string }
     }
     Enums: {
       [_ in never]: never

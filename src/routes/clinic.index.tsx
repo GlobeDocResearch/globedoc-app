@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { ClinicEntryFrame } from "@/components/ClinicEntryFrame";
 import { Button } from "@/components/ui/button";
 import { COUNTRIES } from "@/lib/countries";
-import { CLINIC_TYPE_LABELS, CLINIC_TYPES, clinicRegistrationSchema, type ClinicType } from "@/lib/clinic";
-import { registerClinic } from "@/lib/clinic.functions";
+import { CLINIC_TYPE_LABELS, CLINIC_TYPES, type ClinicType } from "@/lib/clinic";
+import { registerClinic, registerSignedInClinic } from "@/lib/clinic.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { createClinicRegistrationSubmitter } from "@/lib/clinicRegistrationSubmit";
 
 export const Route = createFileRoute("/clinic/")({
   head: () => ({
@@ -25,6 +28,11 @@ export const Route = createFileRoute("/clinic/")({
 
 function ClinicRegisterPage() {
   const runRegister = useServerFn(registerClinic);
+  const runSignedInRegister = useServerFn(registerSignedInClinic);
+  const submitRegistration = useRef(createClinicRegistrationSubmitter());
+  const registrationId = useRef<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
   const [clinicName, setClinicName] = useState("");
   const [country, setCountry] = useState("");
   const [city, setCity] = useState("");
@@ -36,29 +44,36 @@ function ClinicRegisterPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<{ needsEmailConfirmation: boolean } | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getUser().then(({ data }) => {
+      if (!active) return;
+      setUser(data.user);
+      setCheckingSession(false);
+    }).catch(() => {
+      if (active) setCheckingSession(false);
+    });
+    return () => { active = false; };
+  }, []);
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = clinicRegistrationSchema.safeParse({
-      clinicName,
-      country,
-      city,
-      clinicType,
-      adminName,
-      adminEmail,
-      password,
-    });
-    if (!parsed.success) {
-      toast.error(parsed.error.issues[0]?.message ?? "Please check all fields.");
-      return;
-    }
-    setSubmitting(true);
+    if (checkingSession || submitted) return;
+    registrationId.current ??= crypto.randomUUID();
     try {
-      const res = await runRegister({ data: parsed.data });
-      setSubmitted({ needsEmailConfirmation: res.needsEmailConfirmation });
+      const res = await submitRegistration.current({
+        registrationId: registrationId.current,
+        clinicName, country, city, clinicType,
+        adminName: user ? String(user.user_metadata["full_name"] || user.email || "Clinic admin") : adminName,
+        adminEmail, password,
+      }, Boolean(user), {
+        registerNew: (data) => runRegister({ data }),
+        registerSignedIn: (data) => runSignedInRegister({ data }),
+        setSubmitting,
+      });
+      if (res) setSubmitted(res);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed.");
-    } finally {
-      setSubmitting(false);
     }
   };
 
@@ -87,7 +102,7 @@ function ClinicRegisterPage() {
           )}
           <div className="mt-6">
             <Button asChild variant="plain" className="h-auto w-full rounded-full bg-auth-action px-4 py-3 text-sm font-medium text-auth-header-foreground hover:opacity-90">
-              <Link to="/clinic/signin">Go to clinic sign-in</Link>
+              {user ? <Link to="/clinic/dashboard">Clinic dashboard</Link> : <Link to="/clinic/signin">Go to clinic sign-in</Link>}
             </Button>
           </div>
         </div>
@@ -140,6 +155,7 @@ function ClinicRegisterPage() {
               </select>
             </div>
 
+            {!user && !checkingSession && <>
             <div>
               <label htmlFor="admin-name" className="mb-1.5 block text-sm font-semibold text-foreground">
                 Admin name
@@ -183,23 +199,24 @@ function ClinicRegisterPage() {
                 </Button>
               </div>
             </div>
+            </>}
           </div>
 
           <Button
             variant="plain"
             type="submit"
-            disabled={submitting}
+            disabled={submitting || checkingSession}
             className="mt-6 h-auto w-full rounded-full bg-auth-action px-4 py-3.5 text-sm font-medium text-auth-header-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {submitting ? "Submitting…" : "Register your clinic"}
           </Button>
 
-          <p className="mt-5 text-center text-sm text-muted-foreground">
+          {!user && <p className="mt-5 text-center text-sm text-muted-foreground">
             Already registered?{" "}
             <Link to="/clinic/signin" className="font-semibold text-auth-register hover:opacity-90">
               Sign in
             </Link>
-          </p>
+          </p>}
         </form>
       )}
     </ClinicEntryFrame>

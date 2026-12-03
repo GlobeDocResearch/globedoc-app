@@ -9,7 +9,8 @@ import {
   CLINIC_ROLE_LABELS,
   clinicInviteSchema,
   clinicProfileUpdateSchema,
-  clinicRegistrationSchema,
+  newClinicRegistrationSchema,
+  signedInClinicRegistrationSchema,
   isSuperAdminEmail,
   type ClinicRole,
   type ClinicStatus,
@@ -83,14 +84,11 @@ async function assertSuperAdmin(
 }
 
 export const registerClinic = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => clinicRegistrationSchema.parse(input))
+  .inputValidator((input: unknown) => newClinicRegistrationSchema.parse(input))
   .handler(async ({ data }) => {
     const normalizedEmail = data.adminEmail.trim().toLowerCase();
     const supabasePublic = createServerPublishableClient();
     const origin = getRequestOrigin();
-
-    let userId: string | null = null;
-    let needsEmailConfirmation = false;
 
     const { data: signUpData, error: signUpError } = await supabasePublic.auth.signUp({
       email: normalizedEmail,
@@ -100,71 +98,39 @@ export const registerClinic = createServerFn({ method: "POST" })
         data: {
           account_type: "clinic",
           full_name: data.adminName,
+          clinic_registration: {
+            registrationId: data.registrationId,
+            clinicName: data.clinicName,
+            country: data.country,
+            city: data.city,
+            clinicType: data.clinicType,
+            adminName: data.adminName,
+          },
         },
       },
     });
 
-    const looksExisting =
-      (signUpError && /already|registered|exists/i.test(signUpError.message)) ||
-      (!signUpError && signUpData.user && Array.isArray(signUpData.user.identities) && signUpData.user.identities.length === 0);
-
-    if (looksExisting) {
-      const { data: signInData, error: signInError } = await supabasePublic.auth.signInWithPassword({
-        email: normalizedEmail,
-        password: data.password,
-      });
-      if (signInError || !signInData.user) {
-        throw new Error(
-          "An account with this email already exists. Please use your existing password or sign in first.",
-        );
-      }
-      userId = signInData.user.id;
-      needsEmailConfirmation = !signInData.user.email_confirmed_at;
-    } else if (signUpError || !signUpData.user) {
+    if (signUpError || !signUpData.user) {
       throw new Error(signUpError?.message ?? "Could not create your account. Please try again.");
-    } else {
-      userId = signUpData.user.id;
-      needsEmailConfirmation = !signUpData.session;
     }
-
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    const { data: clinic, error: clinicErr } = await supabaseAdmin
-      .from("clinics")
-      .insert({
-        name: data.clinicName,
-        country: data.country,
-        city: data.city,
-        clinic_type: data.clinicType,
-        status: "pending",
-        created_by: userId,
-      })
-      .select("id, name, status")
-      .single();
-
-    if (clinicErr || !clinic) {
-      throw new Error("Could not register your clinic. Please try again.");
-    }
-
-    const { error: memberErr } = await supabaseAdmin.from("clinic_members").insert({
-      clinic_id: clinic.id,
-      user_id: userId,
-      role: "admin",
-      full_name: data.adminName,
-      email: normalizedEmail,
-    });
-
-    if (memberErr) {
-      await supabaseAdmin.from("clinics").delete().eq("id", clinic.id);
-      throw new Error("Could not link administrator account to clinic.");
-    }
-
+    // The Auth lifecycle trigger commits the clinic and membership in the same
+    // transaction as the new account. No second signup or privileged insert.
     return {
-      clinicId: clinic.id,
-      clinicName: clinic.name,
-      status: clinic.status as ClinicStatus,
-      needsEmailConfirmation,
+      needsEmailConfirmation: true,
     };
+  });
+
+export const registerSignedInClinic = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => signedInClinicRegistrationSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { data: clinicId, error } = await context.supabase.rpc("register_my_clinic", {
+      _registration: data,
+    });
+    if (error || !clinicId) {
+      throw new Error(error?.message ?? "Could not register your clinic. Please try again.");
+    }
+    return { needsEmailConfirmation: false };
   });
 
 export interface AdminClinicItem {

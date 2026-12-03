@@ -32,14 +32,25 @@ export const CLINIC_STATUS_LABELS: Record<ClinicStatus, string> = {
   rejected: "Rejected",
 };
 
-export const clinicRegistrationSchema = z.object({
+export const clinicFieldsSchema = z.object({
   clinicName: z.string().trim().min(1, "Clinic name is required").max(160, "Clinic name is too long"),
   country: z.string().trim().min(1, "Country is required").max(120, "Country is too long"),
   city: z.string().trim().min(1, "City is required").max(120, "City is too long"),
   clinicType: z.enum(CLINIC_TYPES, { error: "Please select a clinic type" }),
   adminName: z.string().trim().min(1, "Admin name is required").max(160, "Admin name is too long"),
+});
+
+export const clinicRegistrationSchema = clinicFieldsSchema.extend({
   adminEmail: z.string().trim().email("Please enter a valid work email address").max(255),
   password: z.string().min(8, "Password must be at least 8 characters").max(128),
+});
+
+export const signedInClinicRegistrationSchema = clinicFieldsSchema.extend({
+  registrationId: z.string().uuid(),
+});
+
+export const newClinicRegistrationSchema = clinicRegistrationSchema.extend({
+  registrationId: z.string().uuid(),
 });
 
 export const clinicProfileUpdateSchema = z.object({

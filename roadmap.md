@@ -54,3 +54,7 @@
 - [x] Configure app email template and /unsubscribe page for clinic staff invitations.
 - [x] Link Clinic login hexagon to /clinic registration, add /clinic/signin, /clinic/dashboard (with clinic switcher), /clinic/invite, and server-protected /admin.
 - [x] Verify build, unit tests, database linter, and public/redirect flows in the browser.
+
+# Clinic registration recovery
+- [x] Make signup single-submit and create the clinic/admin membership atomically, with confirmation recovery.
+- [x] Support clinic-only registration for signed-in accounts and verify dashboard readback (one request on double-submit, persisted Clinic admin link, reload, and temporary clinic cleanup).
