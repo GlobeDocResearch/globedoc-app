@@ -18,7 +18,6 @@ function HexagonShell({
   backgroundClass,
   inkClass = "text-role-ink",
   subtitleClass = "text-role-subtitle",
-  subtitleSize = "text-[10px] sm:text-[11px]",
   icon,
   title,
   subtitle,
@@ -26,7 +25,6 @@ function HexagonShell({
   backgroundClass: string;
   inkClass?: string;
   subtitleClass?: string;
-  subtitleSize?: string;
   icon: React.ReactNode;
   title: string;
   subtitle: string;
@@ -34,11 +32,11 @@ function HexagonShell({
   return (
     <div
       style={{ clipPath: HUB_HEX_CLIP, WebkitClipPath: HUB_HEX_CLIP }}
-      className={`flex aspect-[0.866] w-36 flex-col items-center justify-center px-1 text-center drop-shadow-[var(--shadow-role)] transition-transform duration-200 motion-safe:hover:scale-105 sm:w-44 ${backgroundClass}`}
+      className={`flex aspect-[0.866] w-[var(--hex-w,176px)] flex-col items-center justify-center px-1 text-center drop-shadow-[var(--shadow-role)] transition-transform duration-200 motion-safe:hover:scale-105 sm:w-44 ${backgroundClass}`}
     >
-      <span className={`mb-1 flex h-7 w-7 items-center justify-center [&_svg]:h-7 [&_svg]:w-7 sm:h-9 sm:w-9 sm:[&_svg]:h-9 sm:[&_svg]:w-9 ${inkClass}`}>{icon}</span>
-      <span className={`h-5 whitespace-nowrap text-sm font-semibold leading-5 sm:text-base ${inkClass}`}>{title}</span>
-      <span className={`mt-1 h-4 whitespace-nowrap leading-4 ${subtitleSize} ${subtitleClass}`}>{subtitle}</span>
+      <span className={`mb-1 flex h-[var(--hex-icon,36px)] w-[var(--hex-icon,36px)] items-center justify-center [&_svg]:h-full [&_svg]:w-full sm:h-9 sm:w-9 ${inkClass}`}>{icon}</span>
+      <span className={`h-5 whitespace-nowrap font-semibold leading-5 text-[length:var(--hex-title,16px)] sm:text-base ${inkClass}`}>{title}</span>
+      <span className={`mt-1 h-4 whitespace-nowrap leading-4 text-[length:var(--hex-sub,11px)] sm:text-[11px] ${subtitleClass}`}>{subtitle}</span>
     </div>
   );
 }
@@ -65,12 +63,14 @@ function RoleHexagon({
 
 function ClinicHexagon() {
   return (
-    <Link to="/clinic" className="block sm:-mt-[45.8px]">
+    <Link
+      to="/clinic"
+      className="block mt-[calc(4.33px_-_var(--hex-w,176px)*0.2887)] sm:-mt-[45.8px]"
+    >
       <HexagonShell
         backgroundClass="bg-hub-navy"
         inkClass="text-hub-on-navy"
         subtitleClass="text-hub-on-navy"
-        subtitleSize="text-[9px] sm:text-[11px]"
         icon={<Stethoscope strokeWidth={1.5} />}
         title="Clinic login"
         subtitle="Clinics & hospitals"
@@ -166,8 +166,18 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
 
         {audience === "chooser" && (
           <>
-            <div className="mt-10 flex flex-col items-center gap-[6px] sm:gap-0">
-              <div className="flex flex-col items-center gap-[6px] sm:flex-row sm:gap-[5px]">
+            <div
+              className="mt-10 flex flex-col items-center gap-0"
+              style={
+                {
+                  "--hex-w": "min(176px, calc(50vw - 18.5px))",
+                  "--hex-icon": "max(22px, calc(var(--hex-w) * 0.2045))",
+                  "--hex-title": "max(12.5px, calc(var(--hex-w) * 0.0909))",
+                  "--hex-sub": "max(9px, calc(var(--hex-w) * 0.0625))",
+                } as React.CSSProperties
+              }
+            >
+              <div className="flex flex-row items-center gap-[5px]">
                 <RoleHexagon
                   to="/patient"
                   backgroundClass="bg-role-patient"
