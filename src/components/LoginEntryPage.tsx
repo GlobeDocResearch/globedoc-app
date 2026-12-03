@@ -76,7 +76,7 @@ function ClinicHexagon({
       onClick={onToggle}
       aria-expanded={expanded}
       aria-controls="clinic-soon-note"
-      className="block cursor-pointer sm:-mt-[50.8px]"
+      className="block cursor-pointer sm:-mt-[45.8px]"
     >
       <HexagonShell
         backgroundClass="bg-hub-navy"
@@ -180,7 +180,7 @@ export function LoginEntryPage({ audience = "combined" }: { audience?: "combined
         {audience === "chooser" && (
           <>
             <div className="mt-10 flex flex-col items-center gap-[6px] sm:gap-0">
-              <div className="flex flex-col items-center gap-[6px] sm:flex-row sm:gap-0">
+              <div className="flex flex-col items-center gap-[6px] sm:flex-row sm:gap-[5px]">
                 <RoleHexagon
                   to="/patient"
                   backgroundClass="bg-role-patient"
