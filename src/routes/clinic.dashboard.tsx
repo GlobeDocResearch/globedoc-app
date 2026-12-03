@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { sendTransactionalEmail } from "@/lib/email/send";
 import {
   canEditClinicProfile,
+  canRegisterAnotherClinic,
   canInviteClinicStaff,
   CLINIC_ROLE_LABELS,
   CLINIC_STATUS_LABELS,
@@ -177,6 +178,11 @@ function ClinicDashboardPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="workspace-heading text-2xl sm:text-3xl">Clinic dashboard</h1>
+            {canRegisterAnotherClinic(clinics) && (
+              <Link to="/clinic/register" className="mt-2 inline-block text-sm text-hub-navy underline hover:opacity-90">
+                Register another clinic
+              </Link>
+            )}
             {activeClinic && (
               <p data-no-translate className="mt-1 text-sm text-muted-foreground">
                 {activeClinic.name} · {CLINIC_ROLE_LABELS[activeClinic.role]}
@@ -223,7 +229,7 @@ function ClinicDashboardPage() {
           <section className="workspace-card bg-card p-6">
             <div className="flex items-center gap-2 text-hub-navy">
               <Clock className="h-5 w-5" />
-              <h2 className="workspace-heading text-xl">Pending approval</h2>
+              <h2 className="workspace-heading text-xl">Your clinic is awaiting approval</h2>
             </div>
             <p className="mt-3 text-sm text-hub-body">
               Thank you – your clinic will be reviewed shortly.

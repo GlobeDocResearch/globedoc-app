@@ -37,6 +37,7 @@ import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as ClinicIndexRouteImport } from './routes/clinic.index'
 import { Route as ClinicDashboardRouteImport } from './routes/clinic.dashboard'
 import { Route as ClinicInviteRouteImport } from './routes/clinic.invite'
+import { Route as ClinicRegisterRouteImport } from './routes/clinic.register'
 import { Route as ClinicSigninRouteImport } from './routes/clinic.signin'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as HealthPassIndexRouteImport } from './routes/health-pass.index'
@@ -201,6 +202,11 @@ const ClinicInviteRoute = ClinicInviteRouteImport.update({
   path: '/invite',
   getParentRoute: () => ClinicRoute,
 } as any)
+const ClinicRegisterRoute = ClinicRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => ClinicRoute,
+} as any)
 const ClinicSigninRoute = ClinicSigninRouteImport.update({
   id: '/signin',
   path: '/signin',
@@ -349,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/verify-email': typeof VerifyEmailRoute
   '/clinic/dashboard': typeof ClinicDashboardRoute
   '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/register': typeof ClinicRegisterRoute
   '/clinic/signin': typeof ClinicSigninRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
@@ -400,6 +407,7 @@ export interface FileRoutesByTo {
   '/verify-email': typeof VerifyEmailRoute
   '/clinic/dashboard': typeof ClinicDashboardRoute
   '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/register': typeof ClinicRegisterRoute
   '/clinic/signin': typeof ClinicSigninRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
@@ -454,6 +462,7 @@ export interface FileRoutesById {
   '/verify-email': typeof VerifyEmailRoute
   '/clinic/dashboard': typeof ClinicDashboardRoute
   '/clinic/invite': typeof ClinicInviteRoute
+  '/clinic/register': typeof ClinicRegisterRoute
   '/clinic/signin': typeof ClinicSigninRoute
   '/email/unsubscribe': typeof EmailUnsubscribeRoute
   '/health-pass/$section': typeof HealthPassSectionRoute
@@ -509,6 +518,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/clinic/dashboard'
     | '/clinic/invite'
+    | '/clinic/register'
     | '/clinic/signin'
     | '/email/unsubscribe'
     | '/health-pass/$section'
@@ -560,6 +570,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/clinic/dashboard'
     | '/clinic/invite'
+    | '/clinic/register'
     | '/clinic/signin'
     | '/email/unsubscribe'
     | '/health-pass/$section'
@@ -613,6 +624,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/clinic/dashboard'
     | '/clinic/invite'
+    | '/clinic/register'
     | '/clinic/signin'
     | '/email/unsubscribe'
     | '/health-pass/$section'
@@ -883,6 +895,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClinicInviteRouteImport
       parentRoute: typeof ClinicRoute
     }
+    '/clinic/register': {
+      id: '/clinic/register'
+      path: '/register'
+      fullPath: '/clinic/register'
+      preLoaderRoute: typeof ClinicRegisterRouteImport
+      parentRoute: typeof ClinicRoute
+    }
     '/clinic/signin': {
       id: '/clinic/signin'
       path: '/signin'
@@ -1050,6 +1069,7 @@ declare module '@tanstack/react-router' {
 interface ClinicRouteChildren {
   ClinicDashboardRoute: typeof ClinicDashboardRoute
   ClinicInviteRoute: typeof ClinicInviteRoute
+  ClinicRegisterRoute: typeof ClinicRegisterRoute
   ClinicSigninRoute: typeof ClinicSigninRoute
   ClinicIndexRoute: typeof ClinicIndexRoute
 }
@@ -1057,6 +1077,7 @@ interface ClinicRouteChildren {
 const ClinicRouteChildren: ClinicRouteChildren = {
   ClinicDashboardRoute: ClinicDashboardRoute,
   ClinicInviteRoute: ClinicInviteRoute,
+  ClinicRegisterRoute: ClinicRegisterRoute,
   ClinicSigninRoute: ClinicSigninRoute,
   ClinicIndexRoute: ClinicIndexRoute,
 }

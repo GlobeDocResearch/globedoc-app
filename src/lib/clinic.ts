@@ -105,3 +105,15 @@ export function formatClinicDate(iso: string | null | undefined): string {
   const year = date.getUTCFullYear();
   return `${day} ${month} ${year}`;
 }
+/** Clinic membership determines the entry view; rejected memberships keep their existing status view. */
+export function getClinicEntryDestination(
+  signedIn: boolean,
+  clinics: readonly { status: ClinicStatus }[],
+): "/clinic/signin" | "/clinic/register" | "/clinic/dashboard" {
+  if (!signedIn) return "/clinic/signin";
+  return clinics.length > 0 ? "/clinic/dashboard" : "/clinic/register";
+}
+
+export function canRegisterAnotherClinic(clinics: readonly { role: ClinicRole }[]): boolean {
+  return clinics.some((clinic) => clinic.role === "admin");
+}

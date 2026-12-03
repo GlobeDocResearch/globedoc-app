@@ -11,3 +11,5 @@
 - Pairing redemption limits live in connect.pair.ts with a hashed-IP failed-attempt table and a per-code counter, and a DB trigger caps live codes per patient, because the backend has no rate-limiting primitive.
 - Clinic accounts and memberships live in clinics, clinic_members, and clinic_invitations (hashed invite tokens) with membership-scoped RLS, an approval-field update trigger, and server-side super-admin verification against a verified email address in auth.users so /admin and approval actions are enforced beyond UI hiding.
 - Clinic registration uses a single-submit latch and a stable registration UUID; Auth lifecycle triggers and the authenticated registration RPC create the clinic/admin link atomically and idempotently so account creation or confirmation cannot leave an orphaned registration.
+
+- Keep /clinic as the session-aware membership entry and /clinic/register as explicit registration, so existing clinic members reach their dashboard while admins can register additional organisations without redirect loops.

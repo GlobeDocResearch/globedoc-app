@@ -51,7 +51,7 @@ function ClinicSigninPage() {
       toast.error(error.message);
       return;
     }
-    navigate({ to: "/clinic/dashboard" });
+    navigate({ to: "/clinic" });
   };
 
   const onReset = async (e: React.FormEvent) => {
@@ -155,7 +155,7 @@ function ClinicSigninPage() {
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
             Not registered yet?{" "}
-            <Link to="/clinic" className="font-semibold text-auth-register hover:opacity-90">
+            <Link to="/clinic/register" className="font-semibold text-auth-register hover:opacity-90">
               Register your clinic
             </Link>
           </p>

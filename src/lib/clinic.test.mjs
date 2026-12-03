@@ -1,6 +1,8 @@
 import { describe, it, expect } from "bun:test";
 import {
   SUPER_ADMIN_EMAIL,
+  getClinicEntryDestination,
+  canRegisterAnotherClinic,
   clinicRegistrationSchema,
   clinicInviteSchema,
   isSuperAdminEmail,
@@ -78,5 +80,29 @@ describe("clinic rules", () => {
 
   it("formats dates in British English style", () => {
     expect(formatClinicDate("2026-10-24T12:00:00Z")).toBe("24 October 2026");
+  });
+});
+describe("clinic login routing", () => {
+  it("sends signed-out visitors to clinic sign-in", () => {
+    expect(getClinicEntryDestination(false, [])).toBe("/clinic/signin");
+  });
+  it("sends an approved clinic member straight to the dashboard", () => {
+    expect(getClinicEntryDestination(true, [{ status: "approved" }])).toBe("/clinic/dashboard");
+  });
+  it("sends pending clinic members to their approval status rather than registration", () => {
+    expect(getClinicEntryDestination(true, [{ status: "pending" }])).toBe("/clinic/dashboard");
+  });
+  it("shows registration only to signed-in users without a clinic", () => {
+    expect(getClinicEntryDestination(true, [])).toBe("/clinic/register");
+    expect(getClinicEntryDestination(true, [{ status: "rejected" }])).toBe("/clinic/dashboard");
+  });
+  it("offers another registration to admins regardless of clinic approval status or active membership", () => {
+    expect(canRegisterAnotherClinic([{ role: "admin", status: "pending" }])).toBe(true);
+    expect(canRegisterAnotherClinic([{ role: "admin", status: "approved" }])).toBe(true);
+    expect(canRegisterAnotherClinic([{ role: "staff" }, { role: "admin" }])).toBe(true);
+  });
+  it("does not offer the admin registration link to clinicians or staff", () => {
+    expect(canRegisterAnotherClinic([{ role: "clinician" }, { role: "staff" }])).toBe(false);
+    expect(canRegisterAnotherClinic([])).toBe(false);
   });
 });

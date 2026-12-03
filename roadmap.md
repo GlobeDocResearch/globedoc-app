@@ -58,3 +58,11 @@
 # Clinic registration recovery
 - [x] Make signup single-submit and create the clinic/admin membership atomically, with confirmation recovery.
 - [x] Support clinic-only registration for signed-in accounts and verify dashboard readback (one request on double-submit, persisted Clinic admin link, reload, and temporary clinic cleanup).
+
+# Clinic login routing
+- [x] Resolve Clinic login from signed-in membership and keep explicit registration available.
+- [x] Show the pending-approval message and offer all clinic admins another registration.
+- [x] Verify signed-out, no-clinic, and pending-member routing plus admin registration in the browser; approved routing covered by unit tests (live approval requires the super-admin).
+
+# Clinic header
+- [x] Use GlobeDoc Clinic on every clinic page and remove the CLINIC badge without changing other headers; verify dashboard and mobile entry headers.

@@ -13,7 +13,7 @@ export function ClinicEntryFrame({ children }: { children: ReactNode }) {
             </div>
             <span className="entry-header-brand font-serif text-2xl leading-none">
               <span className="font-semibold text-hub-on-navy">GlobeDoc</span>{" "}
-              <span className="entry-wordmark-sub font-normal text-hub-sky">Research Hub</span>
+              <span className="entry-wordmark-sub font-normal text-hub-sky">Clinic</span>
             </span>
           </a>
           <LanguageGlobeButton appearance="header" />
